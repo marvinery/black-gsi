@@ -1,123 +1,114 @@
-import { motion } from 'framer-motion'
-import { UserPlus, Home, RotateCcw, ArrowRight, Tag, Sparkles } from 'lucide-react'
-import AngledDivider from './AngledDivider'
+import { ArrowRight, Check } from 'lucide-react'
 import { navigateToOrcamentoForm } from '../utils/scroll'
+import Reveal from './Reveal'
 
 const offers = [
   {
-    icon: UserPlus,
-    badge: 'Novos Assinantes',
-    title: 'NOVOS CLIENTES',
-    sub: 'Aquisição com Vantagem Máxima',
-    highlight: 'Boleto vira Desconto',
+    img: '/img/oferta-novo.jpg',
+    alt: 'Família conectada em casa com internet fibra óptica',
+    badge: 'Novos assinantes',
+    title: 'Novos clientes',
+    sub: 'Comece com fibra óptica de verdade',
+    highlight: 'ONT em comodato + instalação grátis',
     items: [
-      'Instalação 100% GRÁTIS em toda a cidade.',
-      '"Boleto vira Desconto": se você vier de outro provedor e mostrar o boleto dele pago, o valor daquele boleto vira desconto na sua 1ª mensalidade.',
-      'Atenção: o desconto máximo é o valor do próprio plano da GSI que você escolher.',
+      'Nos planos de 300, 400 e 500 Megas: roteador ONT em comodato e instalação grátis.',
+      'Nos planos de 100 e 200 Megas, instalação técnica por R$ 150,00 (taxa única).',
+      '500 Megas por R$ 102,50/mês — pague R$72,50 nos 2 primeiros meses.',
     ],
   },
   {
-    icon: Home,
-    badge: 'Já é Cliente',
-    title: 'CLIENTES DA CASA',
-    sub: 'Upgrade e Indicação Premiada',
-    highlight: 'Preço Antigo até Jan/2027',
+    img: '/img/oferta-cliente.jpg',
+    alt: 'Amigos e clientes satisfeitos com a conexão da GSI',
+    badge: 'Já é cliente',
+    title: 'Clientes da casa',
+    sub: 'Upgrade de velocidade e benefícios',
+    highlight: 'Indicação premiada',
     items: [
-      'Upgrade de Velocidade: suba de plano agora e continue pagando o valor antigo até o final do ano. O preço novo só vem em Janeiro.',
-      'GSI Telemed: adicione telemedicina 24h para toda a família por apenas R$ 19,90 mensais.',
-      'Indicação Premiada: indique um amigo e ganhe 1 mês grátis (liberado após a 1ª fatura do indicado).',
+      'Upgrade de plano rápido pelo WhatsApp, sem burocracia.',
+      'GSI Telemed: telemedicina 24h para a família por R$ 19,90/mês.',
+      'Indique um amigo e ganhe 1 mês grátis após a 1ª fatura paga do indicado.',
     ],
   },
   {
-    icon: RotateCcw,
+    img: '/img/oferta-retorno.jpg',
+    alt: 'Atendimento próximo e parceria para retorno de ex-clientes',
     badge: 'Volte para a GSI',
-    title: 'EX-CLIENTES & RETORNO',
-    sub: 'Recuperação com Condições Especiais',
-    highlight: '50% OFF na 1ª Mensalidade',
+    title: 'Ex-clientes e retorno',
+    sub: 'Condições facilitadas para reativar',
+    highlight: 'Reativação simplificada',
     items: [
-      'Instalação e Reativação 100% GRÁTIS.',
-      '50% de desconto imediato na 1ª mensalidade ao retornar.',
-      'Renegociação super flexível e facilitada de pendências antigas.',
+      'Análise rápida de viabilidade no seu endereço atual.',
+      'Condições flexíveis para renegociação de pendências antigas.',
+      'Atendimento direto com nossa equipe local pelo WhatsApp.',
     ],
   },
 ]
 
 export default function Offers() {
   return (
-    <section id="ofertas" className="relative overflow-hidden bg-[#14151c] scroll-mt-24 sm:scroll-mt-28 py-20 px-4 sm:px-6 lg:px-8">
-      <AngledDivider position="top" fillColor="#0c0d12" />
-
+    <section id="ofertas" className="border-t border-line bg-white scroll-mt-20 py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
-        <div className="text-center">
-          <div className="inline-flex items-center gap-2 rounded-md border border-gold/30 bg-gold/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-gold">
-            <Sparkles size={14} className="text-gold" />
-            <span>Condições Exclusivas</span>
-          </div>
-
-          <h2 className="mt-4 font-display text-3xl sm:text-5xl text-white tracking-tight">
-            Ofertas especiais de Black Friday
+        <Reveal className="mx-auto max-w-2xl text-center">
+          <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-brand">Condições especiais</p>
+          <h2 className="mt-1.5 text-2xl font-extrabold text-navy sm:text-4xl">
+            Vantagens para cada perfil de cliente
           </h2>
-          <p className="mt-3 text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto">
-            Seja para novos clientes, quem já é da casa ou quem deseja voltar: temos a melhor condição para você.
+          <p className="mt-2 text-xs text-muted sm:text-base">
+            Seja para contratar pela primeira vez, aumentar sua velocidade ou voltar para a GSI.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 items-stretch">
-          {offers.map(({ icon: Icon, badge, title, sub, highlight, items }, idx) => (
-            <motion.article
-              key={title}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.35, delay: idx * 0.08 }}
-              whileHover={{ y: -6, transition: { duration: 0.2 } }}
-              className="group relative flex flex-col rounded-xl border border-zinc-800/80 bg-zinc-900/60 p-7 transition-colors duration-300 hover:border-gold/50 hover:bg-zinc-900 hover:shadow-[0_10px_35px_rgba(255,212,0,0.1)]"
-            >
-              <div className="flex items-center justify-between">
-                <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-gold/30 bg-gold/10 text-gold transition-transform group-hover:scale-110">
-                  <Icon size={24} />
+        <div className="mt-8 sm:mt-10 grid gap-5 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3 items-stretch">
+          {offers.map(({ img, alt, badge, title, sub, highlight, items }, idx) => (
+            <Reveal key={title} delay={idx * 0.08} className="flex">
+              <article className="group flex w-full flex-col overflow-hidden rounded-lg border border-line bg-bg transition-all duration-300 hover:-translate-y-1.5 hover:border-navy/35 hover:shadow-xl hover:shadow-navy/12">
+                <div className="relative h-44 w-full overflow-hidden bg-navy">
+                  <img
+                    src={img}
+                    alt={alt}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-navy/70 via-navy/15 to-transparent" />
+                  <span className="absolute bottom-3 left-4 rounded-md bg-white px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-navy shadow-sm transition-transform duration-300 group-hover:translate-x-0.5">
+                    {badge}
+                  </span>
                 </div>
-                <span className="rounded-md border border-zinc-800 bg-zinc-950/80 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-zinc-300">
-                  {badge}
-                </span>
-              </div>
 
-              <h3 className="mt-5 font-display text-xl text-white group-hover:text-gold transition-colors">
-                {title}
-              </h3>
-              <p className="mt-1 text-xs text-zinc-400 font-medium">{sub}</p>
+                <div className="flex flex-1 flex-col p-6">
+                  <h3 className="text-xl font-extrabold text-navy transition-colors group-hover:text-brand">{title}</h3>
+                  <p className="mt-0.5 text-xs font-medium text-muted">{sub}</p>
 
-              <div className="my-4 inline-flex items-center gap-1.5 rounded-md border border-gold/40 bg-gold/10 px-3 py-1.5 text-xs font-bold text-gold">
-                <Tag size={13} />
-                <span>{highlight}</span>
-              </div>
+                  <div className="my-4 inline-flex w-fit items-center rounded-md bg-brand-light px-3 py-1 text-xs font-bold text-brand">
+                    {highlight}
+                  </div>
 
-              <ul className="mb-6 space-y-3 text-xs sm:text-sm leading-relaxed text-zinc-300 flex-1">
-                {items.map((t, i) => (
-                  <li key={i} className="flex gap-2.5 items-start">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
-                    <span>{t}</span>
-                  </li>
-                ))}
-              </ul>
+                  <ul className="mb-6 flex-1 space-y-2.5 text-xs sm:text-sm leading-relaxed text-navy/85">
+                    {items.map((text, i) => (
+                      <li key={i} className="flex items-start gap-2">
+                        <Check size={15} className="mt-0.5 shrink-0 text-brand" strokeWidth={2.8} />
+                        <span>{text}</span>
+                      </li>
+                    ))}
+                  </ul>
 
-              <a
-                href="#orcamento"
-                onClick={(e) => {
-                  e.preventDefault()
-                  navigateToOrcamentoForm()
-                }}
-                className="mt-auto inline-flex w-full items-center justify-center gap-2 rounded-lg border border-gold/40 bg-zinc-950/60 py-3 text-xs font-bold uppercase tracking-wider text-gold transition-all hover:bg-gold hover:text-black hover:scale-[1.02] active:scale-95"
-              >
-                <span>Aproveitar Oferta</span>
-                <ArrowRight size={14} />
-              </a>
-            </motion.article>
+                  <a
+                    href="#orcamento"
+                    onClick={(e) => {
+                      e.preventDefault()
+                      navigateToOrcamentoForm()
+                    }}
+                    className="mt-auto inline-flex w-full items-center justify-center gap-2 rounded-md border border-navy bg-white py-2.5 text-xs font-extrabold uppercase tracking-wider text-navy transition-all duration-200 hover:bg-navy hover:text-white active:scale-[0.98]"
+                  >
+                    <span>Falar com consultor</span>
+                    <ArrowRight size={14} className="transition-transform duration-200 group-hover:translate-x-1" />
+                  </a>
+                </div>
+              </article>
+            </Reveal>
           ))}
         </div>
       </div>
-
-      <AngledDivider position="bottom" fillColor="#0c0d12" />
     </section>
   )
 }

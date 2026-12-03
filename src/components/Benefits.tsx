@@ -1,78 +1,94 @@
-import { motion } from 'framer-motion'
-import { Zap, ShieldCheck, Headphones, Wifi, Infinity as Inf, Sparkles } from 'lucide-react'
-import AngledDivider from './AngledDivider'
+import { Check, ArrowRight } from 'lucide-react'
 import { navigateToOrcamentoForm } from '../utils/scroll'
+import Reveal from './Reveal'
 
 const benefits = [
   {
-    icon: Zap,
-    title: 'Fibra óptica de verdade',
-    text: 'Velocidade simétrica real e estabilidade total sem quedas em dias chuvosos ou horários de pico.',
+    title: 'Fibra óptica de ponta a ponta',
+    text: 'Sinal estável mesmo em dias chuvosos ou horários de maior movimento, com download e upload consistentes.',
   },
   {
-    icon: Wifi,
     title: 'Conexão para a casa toda',
-    text: 'Streaming, jogos online e home office funcionando com fluidez simultânea em vários dispositivos.',
+    text: 'Streaming em 4K, reuniões em vídeo, estudos e jogos online rodando juntos sem queda de desempenho.',
   },
   {
-    icon: Inf,
     title: 'Sem limite de franquia',
-    text: 'Navegação 100% ilimitada. Assista, baixe e trabalhe sem qualquer redução de velocidade no mês.',
+    text: 'Use o quanto precisar ao longo do mês, sem redução de velocidade por volume de dados.',
   },
   {
-    icon: ShieldCheck,
-    title: 'Segurança e mais de 25 anos',
-    text: 'Tradição sólida no mercado regional cuidando da sua conectividade com total transparência.',
+    title: '27 anos de história',
+    text: 'Empresa regional consolidada, com transparência no contrato e compromisso de longo prazo.',
   },
   {
-    icon: Headphones,
-    title: 'Suporte local humanizado',
-    text: 'Atendimento feito por quem conhece a sua cidade, com técnicos presenciais rápidos e atenciosos.',
+    title: 'Suporte técnico local',
+    text: 'Atendimento feito por pessoas da sua cidade, com visitas técnicas ágeis quando você precisa.',
   },
 ]
 
 export default function Benefits() {
   return (
-    <section id="beneficios" className="relative overflow-hidden bg-[#14151c] scroll-mt-24 sm:scroll-mt-28 py-20 px-4 sm:px-6 lg:px-8">
-      <AngledDivider position="top" fillColor="#0c0d12" />
-        <div className="mx-auto max-w-6xl">
-          <div className="text-center">
-            <div className="inline-flex items-center gap-2 rounded-md border border-gold/30 bg-gold/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-gold">
-              <Sparkles size={14} className="text-gold" />
-              <span>Diferenciais Exclusivos</span>
-            </div>
+    <section id="beneficios" className="bg-navy scroll-mt-20 py-12 sm:py-16 px-4 sm:px-6 lg:px-8 text-white">
+      <div className="mx-auto max-w-6xl">
+        <div className="grid items-center gap-8 lg:gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <Reveal>
+              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-brand">Diferenciais</p>
+              <h2 className="mt-1.5 text-2xl font-extrabold text-white sm:text-4xl">
+                Por que escolher a GSI
+              </h2>
+              <p className="mt-2 text-xs sm:text-base text-white/75 max-w-xl">
+                Infraestrutura de fibra óptica aliada ao atendimento próximo de quem conhece a região.
+              </p>
+            </Reveal>
 
-            <h2 className="mt-4 font-display text-3xl sm:text-5xl text-white tracking-tight">
-              Por que escolher a GSI
-            </h2>
-            <p className="mt-3 text-base sm:text-lg text-zinc-400 max-w-xl mx-auto">
-              Tecnologia de ponta com o calor humano de quem é da sua cidade.
-            </p>
+            <div className="mt-6 sm:mt-8 grid gap-3.5 sm:gap-4 sm:grid-cols-2">
+              {benefits.map(({ title, text }, idx) => (
+                <Reveal
+                  key={title}
+                  delay={idx * 0.06}
+                  className={idx === benefits.length - 1 ? 'sm:col-span-2' : ''}
+                >
+                  <div className="group h-full rounded-lg border border-white/10 bg-navy-soft/50 p-4 sm:p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand/60 hover:bg-navy-soft/80">
+                    <div className="flex items-start gap-3">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded bg-brand text-white transition-transform duration-200 group-hover:scale-110">
+                        <Check size={13} strokeWidth={3} />
+                      </span>
+                      <div>
+                        <h3 className="text-sm sm:text-base font-bold text-white">{title}</h3>
+                        <p className="mt-1 text-xs sm:text-sm leading-relaxed text-white/75">{text}</p>
+                      </div>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
           </div>
 
-          {/* Destaque GSI Telemed */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.98 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            whileHover={{ scale: 1.01 }}
-            className="mt-12 flex flex-col items-center gap-6 rounded-xl border-2 border-gold/40 bg-gradient-to-r from-gold/15 via-zinc-900 to-zinc-950 p-8 md:flex-row shadow-[0_0_40px_rgba(255,212,0,0.1)] transition-colors"
-          >
-            <img
-              src="/logo-telemed.png"
-              alt="Logo GSI Telemed"
-              className="h-16 w-16 shrink-0 object-contain"
-            />
+          <Reveal direction="left" delay={0.1} className="lg:col-span-5">
+            <div className="group overflow-hidden rounded-lg border border-white/15 bg-navy-dark shadow-2xl">
+              <img
+                src="/img/beneficios.jpg"
+                alt="Equipe da GSI Provedor de Internet"
+                loading="lazy"
+                className="aspect-square h-auto lg:aspect-auto lg:h-[440px] w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+              />
+            </div>
+          </Reveal>
+        </div>
 
-            <div className="flex-1 text-center md:text-left">
-              <div className="inline-flex items-center gap-1.5 rounded-md bg-gold/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-gold mb-2">
-                <span>Benefício Exclusivo</span>
-              </div>
-              <h3 className="font-display text-2xl text-white">
-                GSI Telemed: saúde junto com a sua internet
+        {/* Destaque GSI Telemed */}
+        <Reveal delay={0.08}>
+          <div className="group mt-8 sm:mt-10 flex flex-col items-start justify-between gap-5 rounded-lg bg-white p-5 sm:p-8 text-navy shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl md:flex-row md:items-center">
+            <div className="max-w-2xl">
+              <span className="inline-block rounded-md bg-brand-light px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-brand">
+                Benefício opcional para assinantes
+              </span>
+              <h3 className="mt-2 text-lg sm:text-2xl font-extrabold text-navy">
+                GSI Telemed: atendimento médico 24h por vídeo
               </h3>
-              <p className="mt-2 text-sm sm:text-base text-zinc-300 leading-relaxed max-w-2xl">
-                Consulte médicos 24h por dia por vídeo, sem sair de casa e sem filas no hospital. Cuide de toda a família por apenas <strong className="text-gold">R$ 19,90 mensais</strong> adicionais para clientes GSI.
+              <p className="mt-1.5 text-xs sm:text-sm text-muted leading-relaxed">
+                Consultas médicas online a qualquer hora do dia, sem filas e no conforto de casa. Disponível para clientes GSI por apenas{' '}
+                <strong className="text-navy">R$ 19,90/mês</strong> adicionais.
               </p>
             </div>
 
@@ -82,38 +98,14 @@ export default function Benefits() {
                 e.preventDefault()
                 navigateToOrcamentoForm()
               }}
-              className="shrink-0 rounded-lg bg-gold px-6 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-black transition-all hover:bg-yellow-400 hover:scale-105 active:scale-95 shadow-md shadow-gold/20"
+              className="inline-flex w-full md:w-auto shrink-0 items-center justify-center gap-2 rounded-md bg-brand px-6 py-3 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-md hover:shadow-brand/30 active:scale-[0.98]"
             >
-              Adicionar Telemed
+              <span>Adicionar Telemed</span>
+              <ArrowRight size={15} className="transition-transform duration-200 group-hover:translate-x-1" />
             </a>
-          </motion.div>
-
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {benefits.map(({ icon: Icon, title, text }, idx) => (
-              <motion.div
-                key={title}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.35, delay: idx * 0.08 }}
-                whileHover={{ y: -4, transition: { duration: 0.2 } }}
-                className="group rounded-xl border border-zinc-800/80 bg-zinc-900/60 p-6 transition-colors duration-300 hover:border-gold/40 hover:bg-zinc-900 hover:shadow-[0_8px_25px_rgba(255,212,0,0.08)]"
-              >
-                <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-gold/20 bg-gold/10 text-gold transition-transform group-hover:scale-110">
-                  <Icon size={24} />
-                </div>
-                <h3 className="mt-4 text-base sm:text-lg font-bold text-white group-hover:text-gold transition-colors">
-                  {title}
-                </h3>
-                <p className="mt-2 text-xs sm:text-sm leading-relaxed text-zinc-400">
-                  {text}
-                </p>
-              </motion.div>
-            ))}
           </div>
-        </div>
-
-      <AngledDivider position="bottom" fillColor="#0c0d12" />
+        </Reveal>
+      </div>
     </section>
   )
 }

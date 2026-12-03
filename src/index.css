@@ -5,14 +5,19 @@
 html {
   scroll-behavior: auto;
   overscroll-behavior-y: none;
+  background-color: #f8f8f8;
 }
 
 body {
-  @apply bg-bg text-zinc-200 font-sans antialiased;
+  @apply bg-bg text-ink font-sans antialiased;
   overscroll-behavior-y: none;
 }
 
-:focus-visible { outline: 2px solid #FFD400; outline-offset: 2px; }
+h1, h2, h3 {
+  letter-spacing: -0.02em;
+}
+
+:focus-visible { outline: 2px solid #e82027; outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }

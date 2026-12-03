@@ -11,7 +11,6 @@ import FAQ from './components/FAQ'
 import Footer from './components/Footer'
 import FloatingWhatsApp from './components/FloatingWhatsApp'
 import CookieConsent from './components/CookieConsent'
-import PromoModal from './components/PromoModal'
 
 export default function App() {
   const [selectedPlan, setSelectedPlan] = useState<string>('300 Megas')
@@ -27,7 +26,7 @@ export default function App() {
   return (
     <>
       <Navbar />
-      <div id="top" className="min-h-screen bg-bg text-zinc-200">
+      <div id="top" className="min-h-screen bg-bg text-ink">
         <main className="overflow-x-clip pt-16 sm:pt-[68px]">
           <Hero onSelectPlan={setSelectedPlan} />
           <Pricing onSelectPlan={setSelectedPlan} />
@@ -41,7 +40,6 @@ export default function App() {
         <Footer />
         <FloatingWhatsApp />
         <CookieConsent />
-        <PromoModal />
       </div>
     </>
   )

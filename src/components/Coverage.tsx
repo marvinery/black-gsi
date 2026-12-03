@@ -1,6 +1,7 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ChevronDown, MapPin, CheckCircle2, MessageCircle, Search } from 'lucide-react'
+import { ChevronDown, ChevronLeft, ChevronRight, CheckCircle2, MessageCircle, Search } from 'lucide-react'
+import Reveal from './Reveal'
 
 const bairros = [
   'Bombinha',
@@ -85,6 +86,240 @@ const distritosEPovoados = [
   'Pov. Vila Teodoro',
 ]
 
+const ITEMS_DESKTOP = 15
+const ITEMS_MOBILE = 8
+
+const pageSlideVariants = {
+  enter: (dir: number) => ({ x: dir > 0 ? 40 : -40, opacity: 0 }),
+  center: { x: 0, opacity: 1 },
+  exit: (dir: number) => ({ x: dir > 0 ? -40 : 40, opacity: 0 }),
+}
+
+function useItemsPerPage() {
+  const [perPage, setPerPage] = useState(() =>
+    typeof window !== 'undefined' && window.innerWidth < 640 ? ITEMS_MOBILE : ITEMS_DESKTOP
+  )
+
+  useEffect(() => {
+    const onResize = () => {
+      setPerPage(window.innerWidth < 640 ? ITEMS_MOBILE : ITEMS_DESKTOP)
+    }
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+
+  return perPage
+}
+
+interface PaginatedGroupProps {
+  title: string
+  countLabel: string
+  items: string[]
+  isOpen: boolean
+  onToggle: () => void
+  search: string
+  emptyLabel: string
+  whatsappText: (item: string) => string
+}
+
+function PaginatedGroup({
+  title,
+  countLabel,
+  items,
+  isOpen,
+  onToggle,
+  search,
+  emptyLabel,
+  whatsappText,
+}: PaginatedGroupProps) {
+  const [[page, direction], setPageState] = useState<[number, number]>([1, 1])
+  const itemsPerPage = useItemsPerPage()
+
+  const totalPages = Math.max(1, Math.ceil(items.length / itemsPerPage))
+  const safePage = Math.min(page, totalPages)
+
+  // Volta pra página 1 sempre que mudar a busca
+  useEffect(() => {
+    setPageState([1, 1])
+  }, [search])
+
+  const paginatedItems = useMemo(() => {
+    const start = (safePage - 1) * itemsPerPage
+    return items.slice(start, start + itemsPerPage)
+  }, [items, safePage, itemsPerPage])
+
+  const goToPage = (next: number) => {
+    if (next < 1 || next > totalPages || next === safePage) return
+    setPageState([next, next > safePage ? 1 : -1])
+  }
+
+  return (
+    <div
+      className={`overflow-hidden rounded-lg border bg-white transition-colors ${
+        isOpen ? 'border-navy/40 shadow-sm' : 'border-line hover:border-navy/30'
+      }`}
+    >
+      <div className="flex items-center justify-between gap-3 p-4 sm:p-5">
+        <button
+          type="button"
+          onClick={onToggle}
+          aria-expanded={isOpen}
+          className="flex flex-1 flex-wrap items-center gap-2 text-left text-sm sm:text-base font-bold text-navy"
+        >
+          <span>{title}</span>
+          <span className="rounded bg-brand-light px-2 py-0.5 text-[11px] font-bold text-brand">
+            {countLabel}
+          </span>
+        </button>
+
+        <div className="flex items-center gap-2.5 shrink-0">
+          {isOpen && totalPages > 1 && (
+            <div
+              className="hidden sm:flex items-center gap-1 rounded-md border border-line bg-bg px-1.5 py-1"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                onClick={() => goToPage(safePage - 1)}
+                disabled={safePage <= 1}
+                aria-label="Página anterior"
+                className="flex h-7 w-7 items-center justify-center rounded text-navy transition-colors hover:bg-white disabled:opacity-35 disabled:cursor-not-allowed"
+              >
+                <ChevronLeft size={16} />
+              </button>
+              <span className="min-w-[44px] text-center text-xs font-extrabold text-navy tabular-nums">
+                {safePage} / {totalPages}
+              </span>
+              <button
+                type="button"
+                onClick={() => goToPage(safePage + 1)}
+                disabled={safePage >= totalPages}
+                aria-label="Próxima página"
+                className="flex h-7 w-7 items-center justify-center rounded text-navy transition-colors hover:bg-white disabled:opacity-35 disabled:cursor-not-allowed"
+              >
+                <ChevronRight size={16} />
+              </button>
+            </div>
+          )}
+
+          <button
+            type="button"
+            onClick={onToggle}
+            aria-expanded={isOpen}
+            aria-label={isOpen ? `Recolher ${title}` : `Expandir ${title}`}
+            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md transition-all ${
+              isOpen ? 'bg-navy text-white rotate-180' : 'bg-bg text-navy'
+            }`}
+          >
+            <ChevronDown size={18} />
+          </button>
+        </div>
+      </div>
+
+      <AnimatePresence initial={false}>
+        {isOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="overflow-hidden"
+          >
+            <div className="border-t border-line p-3.5 sm:p-5">
+              {paginatedItems.length > 0 ? (
+                <div className="overflow-hidden">
+                  {totalPages > 1 && (
+                    <div className="mb-3 flex sm:hidden items-center justify-between rounded-md border border-line bg-bg px-2 py-1.5">
+                      <button
+                        type="button"
+                        onClick={() => goToPage(safePage - 1)}
+                        disabled={safePage <= 1}
+                        className="inline-flex items-center gap-1 rounded px-2.5 py-1 text-xs font-bold text-navy disabled:opacity-35"
+                      >
+                        <ChevronLeft size={15} />
+                        <span>Anterior</span>
+                      </button>
+                      <span className="text-xs font-extrabold text-navy tabular-nums">
+                        {safePage} / {totalPages}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => goToPage(safePage + 1)}
+                        disabled={safePage >= totalPages}
+                        className="inline-flex items-center gap-1 rounded px-2.5 py-1 text-xs font-bold text-navy disabled:opacity-35"
+                      >
+                        <span>Próxima</span>
+                        <ChevronRight size={15} />
+                      </button>
+                    </div>
+                  )}
+
+                  <AnimatePresence mode="wait" custom={direction} initial={false}>
+                    <motion.div
+                      key={safePage}
+                      custom={direction}
+                      variants={pageSlideVariants}
+                      initial="enter"
+                      animate="center"
+                      exit="exit"
+                      transition={{ duration: 0.22, ease: [0.32, 0.72, 0, 1] }}
+                      className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"
+                    >
+                      {paginatedItems.map((it) => (
+                        <a
+                          key={it}
+                          href={`https://wa.me/5575998555984?text=${encodeURIComponent(whatsappText(it))}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group flex items-center justify-between gap-2 rounded-md border border-line bg-bg px-3 py-2.5 sm:py-2 text-xs sm:text-sm font-medium text-navy transition-all duration-200 hover:translate-x-0.5 hover:border-navy hover:bg-white hover:shadow-sm"
+                        >
+                          <div className="flex items-center gap-2 min-w-0 flex-1">
+                            <CheckCircle2 size={14} className="text-brand shrink-0" />
+                            <span className="truncate">{it}</span>
+                          </div>
+                          <span className="shrink-0 rounded bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700">
+                            Disponível
+                          </span>
+                        </a>
+                      ))}
+                    </motion.div>
+                  </AnimatePresence>
+
+                  {totalPages > 1 && (
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-xs text-muted">
+                      <span>
+                        Página <strong className="text-navy">{safePage}</strong> de {totalPages}
+                      </span>
+                      <div className="flex flex-wrap items-center gap-1">
+                        {Array.from({ length: totalPages }, (_, i) => i + 1).map((num) => (
+                          <button
+                            key={num}
+                            type="button"
+                            onClick={() => goToPage(num)}
+                            className={`h-7 min-w-[28px] rounded px-2 text-xs font-bold transition-colors ${
+                              num === safePage
+                                ? 'bg-navy text-white'
+                                : 'bg-bg text-navy hover:bg-line/60'
+                            }`}
+                          >
+                            {num}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="text-center py-4 text-xs text-muted">{emptyLabel}</div>
+              )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}
+
 export default function Coverage() {
   const [openBairros, setOpenBairros] = useState<boolean>(false)
   const [openDistritos, setOpenDistritos] = useState<boolean>(false)
@@ -110,227 +345,93 @@ export default function Coverage() {
   const showDistritos = isSearching ? filteredDistritos.length > 0 : openDistritos
 
   return (
-    <section id="cobertura" className="relative overflow-hidden bg-[#0c0d12] scroll-mt-24 sm:scroll-mt-28 py-20 sm:py-24 px-4 sm:px-6 lg:px-8">
+    <section id="cobertura" className="bg-bg scroll-mt-20 py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-4xl">
-        <div className="text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-gold">
-            <MapPin size={14} className="text-gold" />
-            <span>Rede 100% Fibra Óptica</span>
-          </div>
-
-          <h2 className="mt-4 font-display text-3xl sm:text-5xl text-white tracking-tight">
-            Área de Cobertura em Araci
+        <Reveal className="text-center">
+          <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-brand">Cobertura</p>
+          <h2 className="mt-1.5 text-2xl font-extrabold text-navy sm:text-4xl">
+            Área de cobertura em Araci
           </h2>
-          <p className="mt-3 text-base sm:text-lg text-zinc-400 max-w-xl mx-auto">
-            Consulte os bairros, distritos e povoados atendidos com nossa fibra óptica de alta velocidade e baixa latência.
+          <p className="mt-2 text-xs sm:text-base text-muted max-w-xl mx-auto">
+            Consulte os bairros, distritos e povoados atendidos pela nossa rede 100% fibra óptica.
           </p>
 
-          <div className="mt-8 mx-auto max-w-md relative">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400" size={18} />
+          <div className="mt-5 sm:mt-6 mx-auto max-w-md relative">
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" size={18} />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Buscar bairro, distrito ou povoado..."
-              className="w-full rounded-lg border border-zinc-800 bg-zinc-900/90 py-3.5 pl-11 pr-4 text-sm text-white placeholder-zinc-500 shadow-inner outline-none transition-all focus:border-gold focus:ring-2 focus:ring-gold/20"
+              className="w-full rounded-md border border-line bg-white py-3 pl-10 pr-20 text-base sm:text-sm text-navy placeholder:text-muted/70 outline-none transition-colors focus:border-navy focus:ring-1 focus:ring-navy"
             />
             {search && (
               <button
                 onClick={() => setSearch('')}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-zinc-400 hover:text-white bg-zinc-800 px-2 py-0.5 rounded-full"
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded bg-bg px-2 py-0.5 text-xs font-semibold text-muted hover:text-navy"
               >
                 Limpar
               </button>
             )}
           </div>
-        </div>
+        </Reveal>
 
-        <div className="mt-10 space-y-6">
-          {/* Bairros */}
-          <div
-            className={`overflow-hidden rounded-xl border transition-all duration-300 ${
-              showBairros
-                ? 'border-gold/50 bg-gradient-to-b from-zinc-900 to-zinc-950 shadow-[0_0_30px_rgba(255,212,0,0.06)]'
-                : 'border-zinc-800 bg-zinc-900/60 hover:border-zinc-700'
-            }`}
-          >
-            <button
-              type="button"
-              onClick={() => setOpenBairros(!openBairros)}
-              aria-expanded={showBairros}
-              className="flex w-full items-center justify-between p-4 sm:p-6 text-left text-sm sm:text-lg font-bold text-white transition-colors"
-            >
-              <div className="flex flex-wrap items-center gap-2">
-                <span className={showBairros ? 'text-gold' : 'text-white'}>
-                  Bairros Atendidos na Cidade
-                </span>
-                <span className="rounded-full bg-gold/15 border border-gold/30 px-2.5 py-0.5 text-[11px] sm:text-xs text-gold font-bold">
-                  {filteredBairros.length} {filteredBairros.length === 1 ? 'bairro' : 'bairros'}
-                </span>
-              </div>
-              <div
-                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all ${
-                  showBairros
-                    ? 'border-gold bg-gold text-black rotate-180'
-                    : 'border-zinc-700 bg-zinc-800 text-zinc-400'
-                }`}
-              >
-                <ChevronDown size={18} />
-              </div>
-            </button>
+        <Reveal delay={0.08} className="mt-8 space-y-4">
+          <PaginatedGroup
+            title="Bairros atendidos na cidade"
+            countLabel={`${filteredBairros.length} ${filteredBairros.length === 1 ? 'bairro' : 'bairros'}`}
+            items={filteredBairros}
+            isOpen={showBairros}
+            onToggle={() => setOpenBairros(!openBairros)}
+            search={search}
+            emptyLabel={`Nenhum bairro encontrado para "${search}".`}
+            whatsappText={(it) => `Olá, gostaria de contratar fibra no bairro ${it} em Araci!`}
+          />
 
-            <AnimatePresence initial={false}>
-              {showBairros && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: 'auto', opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.3 }}
-                  className="overflow-hidden"
-                >
-                  <div className="border-t border-zinc-800/80 p-4 sm:p-6 pt-3 sm:pt-4">
-                    {filteredBairros.length > 0 ? (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-2.5 max-h-[380px] sm:max-h-[460px] overflow-y-auto pr-1.5 [scrollbar-width:thin]">
-                        {filteredBairros.map((it) => (
-                          <a
-                            key={it}
-                            href={`https://wa.me/5575998555984?text=${encodeURIComponent(
-                              `Olá, gostaria de contratar fibra no bairro ${it} em Araci!`
-                            )}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="group flex items-center justify-between gap-2.5 rounded-xl border border-zinc-800/80 bg-zinc-900/80 px-3.5 py-2.5 text-xs sm:text-sm font-medium text-zinc-200 transition-all hover:border-gold/50 hover:bg-zinc-800/90 active:scale-[0.99]"
-                          >
-                            <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                              <CheckCircle2 size={15} className="text-gold shrink-0" />
-                              <span className="truncate text-white font-medium">{it}</span>
-                            </div>
-                            <div className="flex items-center gap-1.5 shrink-0 rounded-full bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-400 group-hover:border-gold/40 group-hover:text-gold transition-colors">
-                              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                              <span>Disponível</span>
-                            </div>
-                          </a>
-                        ))}
-                      </div>
-                    ) : (
-                      <div className="text-center py-4 text-xs text-zinc-500">
-                        Nenhum bairro encontrado para &ldquo;{search}&rdquo;.
-                      </div>
-                    )}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          {/* Distritos e Povoados */}
-          <div
-            className={`overflow-hidden rounded-xl border transition-all duration-300 ${
-              showDistritos
-                ? 'border-gold/50 bg-gradient-to-b from-zinc-900 to-zinc-950 shadow-[0_0_30px_rgba(255,212,0,0.06)]'
-                : 'border-zinc-800 bg-zinc-900/60 hover:border-zinc-700'
-            }`}
-          >
-            <button
-              type="button"
-              onClick={() => setOpenDistritos(!openDistritos)}
-              aria-expanded={showDistritos}
-              className="flex w-full items-center justify-between p-4 sm:p-6 text-left text-sm sm:text-lg font-bold text-white transition-colors"
-            >
-              <div className="flex flex-wrap items-center gap-2">
-                <span className={showDistritos ? 'text-gold' : 'text-white'}>
-                  Distritos e Povoados Atendidos
-                </span>
-                <span className="rounded-full bg-gold/15 border border-gold/30 px-2.5 py-0.5 text-[11px] sm:text-xs text-gold font-bold">
-                  {filteredDistritos.length} localidades
-                </span>
-              </div>
-              <div
-                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all ${
-                  showDistritos
-                    ? 'border-gold bg-gold text-black rotate-180'
-                    : 'border-zinc-700 bg-zinc-800 text-zinc-400'
-                }`}
-              >
-                <ChevronDown size={18} />
-              </div>
-            </button>
-
-            <AnimatePresence initial={false}>
-              {showDistritos && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: 'auto', opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.3 }}
-                  className="overflow-hidden"
-                >
-                  <div className="border-t border-zinc-800/80 p-4 sm:p-6 pt-3 sm:pt-4">
-                    {filteredDistritos.length > 0 ? (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-2.5 max-h-[420px] sm:max-h-[480px] overflow-y-auto pr-1.5 [scrollbar-width:thin]">
-                        {filteredDistritos.map((it) => (
-                          <a
-                            key={it}
-                            href={`https://wa.me/5575998555984?text=${encodeURIComponent(
-                              `Olá, gostaria de consultar a cobertura no distrito/povoado ${it} em Araci!`
-                            )}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="group flex items-center justify-between gap-2.5 rounded-xl border border-zinc-800/80 bg-zinc-900/80 px-3.5 py-2.5 text-xs sm:text-sm font-medium text-zinc-200 transition-all hover:border-gold/50 hover:bg-zinc-800/90 active:scale-[0.99]"
-                          >
-                            <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                              <CheckCircle2 size={15} className="text-gold shrink-0" />
-                              <span className="truncate text-white font-medium">{it}</span>
-                            </div>
-                            <div className="flex items-center gap-1.5 shrink-0 rounded-full bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-400 group-hover:border-gold/40 group-hover:text-gold transition-colors">
-                              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                              <span>Disponível</span>
-                            </div>
-                          </a>
-                        ))}
-                      </div>
-                    ) : (
-                      <div className="text-center py-4 text-xs text-zinc-500">
-                        Nenhum distrito ou povoado encontrado para &ldquo;{search}&rdquo;.
-                      </div>
-                    )}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-        </div>
+          <PaginatedGroup
+            title="Distritos e povoados atendidos"
+            countLabel={`${filteredDistritos.length} localidades`}
+            items={filteredDistritos}
+            isOpen={showDistritos}
+            onToggle={() => setOpenDistritos(!openDistritos)}
+            search={search}
+            emptyLabel={`Nenhum distrito ou povoado encontrado para "${search}".`}
+            whatsappText={(it) => `Olá, gostaria de consultar a cobertura no distrito/povoado ${it} em Araci!`}
+          />
+        </Reveal>
 
         {totalMatches === 0 && search && (
-          <div className="mt-6 rounded-xl border border-zinc-800 bg-zinc-900/80 p-6 text-center">
-            <p className="text-sm text-zinc-300">
-              Nenhuma localidade encontrada com o nome &ldquo;<span className="text-gold font-bold">{search}</span>&rdquo;.
+          <div className="mt-5 rounded-lg border border-line bg-white p-6 text-center">
+            <p className="text-sm text-navy">
+              Nenhuma localidade encontrada com o nome &ldquo;<span className="font-bold text-brand">{search}</span>&rdquo;.
             </p>
-            <p className="text-xs text-zinc-500 mt-1">
-              Consulte nossa viabilidade técnica imediata via WhatsApp para verificar o seu ponto exato.
+            <p className="text-xs text-muted mt-1">
+              Fale com nossa equipe pelo WhatsApp para consultar a viabilidade técnica no seu endereço.
             </p>
           </div>
         )}
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-4 rounded-xl border border-zinc-800 bg-zinc-900/40 p-5 text-center sm:flex-row sm:text-left backdrop-blur-sm">
-          <div>
-            <p className="text-xs sm:text-sm text-zinc-300">
-              Mora na zona rural ou não achou sua rua?
-            </p>
-            <p className="text-xs text-zinc-400 mt-0.5">
-              Nossa equipe técnica consulta a viabilidade do seu ponto em minutos.
-            </p>
+        <Reveal delay={0.12}>
+          <div className="mt-6 flex flex-col items-center justify-between gap-4 rounded-lg border border-line bg-white p-5 text-center transition-shadow hover:shadow-md hover:shadow-navy/5 sm:flex-row sm:text-left">
+            <div>
+              <p className="text-sm font-bold text-navy">
+                Mora na zona rural ou não encontrou sua rua?
+              </p>
+              <p className="text-xs text-muted mt-0.5">
+                Nossa equipe verifica a disponibilidade do seu ponto pelo WhatsApp.
+              </p>
+            </div>
+            <a
+              href="https://wa.me/5575998555984?text=Ol%C3%A1%2C%20gostaria%20de%20consultar%20a%20cobertura%20no%20meu%20endere%C3%A7o!"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-md bg-brand px-5 py-3 sm:py-2.5 text-xs font-extrabold uppercase tracking-wider text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-md hover:shadow-brand/30 active:scale-[0.98] shrink-0"
+            >
+              <MessageCircle size={15} />
+              <span>Consultar viabilidade</span>
+            </a>
           </div>
-          <a
-            href="https://wa.me/5575998555984?text=Ol%C3%A1%2C%20gostaria%20de%20consultar%20a%20cobertura%20no%20meu%20endere%C3%A7o!"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl bg-gold px-5 py-3 text-xs font-bold uppercase tracking-wider text-black shadow-md shadow-gold/20 hover:bg-yellow-400 hover:scale-105 transition-all shrink-0"
-          >
-            <MessageCircle size={16} />
-            <span>Consultar Viabilidade</span>
-          </a>
-        </div>
+        </Reveal>
       </div>
     </section>
   )

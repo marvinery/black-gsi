@@ -1,6 +1,6 @@
-# Black GSI Fibra
+# GSI Provedor de Internet
 
-Landing page desenvolvida para a campanha de Black Friday do provedor **GSI Fibra Telecom**.
+Landing page institucional do provedor **GSI Fibra** (Araci e região).
 
 ## Tecnologias
 
@@ -12,12 +12,12 @@ Landing page desenvolvida para a campanha de Black Friday do provedor **GSI Fibr
 
 ## Funcionalidades
 
-- Layout responsivo pensado para mobile e desktop
-- Carrossel de banners com suporte a swipe no celular
-- Filtro de planos de internet e seleção direta para orçamento
-- Formulário integrado com envio direto para o WhatsApp da equipe comercial
-- Consulta de viabilidade por bairros e distritos de Araci
-- Pop-up promocional adaptativo (vertical no mobile e horizontal no desktop)
+- Layout responsivo para celular e desktop
+- Carrossel principal com suporte a arraste no celular
+- Filtro de planos de 100 a 500 Megas com seleção direta para o formulário
+- Formulário de orçamento integrado ao WhatsApp da equipe comercial
+- Consulta de viabilidade por bairros, distritos e povoados de Araci
+- Perguntas frequentes e canais de atendimento rápido
 
 ## Como rodar o projeto
 

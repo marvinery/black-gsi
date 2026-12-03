@@ -1,27 +1,77 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Black GSI Internet | Fibra óptica em oferta</title>
-    <meta name="description" content="Aproveite as ofertas exclusivas da Black Friday GSI Fibra! Conexão 100% fibra óptica com instalação grátis em Araci e região." />
-    <meta name="theme-color" content="#0c0d12" />
 
-    <!-- Open Graph para prévia no WhatsApp e redes sociais -->
-    <meta property="og:title" content="Black GSI Fibra | Ofertas de Black Friday" />
-    <meta property="og:description" content="Conexão 100% fibra óptica com instalação grátis e ultravelocidade. Planos a partir de R$ 52,50/mês." />
-    <meta property="og:image" content="/popup.png" />
-    <meta property="og:type" content="website" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>GSI Provedor | Internet Fibra Óptica de Alta Velocidade</title>
+  <meta name="description"
+    content="Internet 100% fibra óptica com suporte local em Araci e região. Conheça os planos da GSI de 100 a 500 Megas e peça seu orçamento." />
+  <meta name="theme-color" content="#011d3b" />
 
-    <link rel="icon" type="image/png" href="./favicon.png?v=2" />
-    <link rel="icon" href="./favicon.ico?v=2" />
-    <link rel="apple-touch-icon" href="./favicon.png?v=2" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&display=swap" rel="stylesheet" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+  <!-- Prévia ao compartilhar o link (WhatsApp, Instagram, Facebook) -->
+  <meta property="og:title" content="GSI Provedor de Internet | Fibra óptica" />
+  <meta property="og:description"
+    content="Internet 100% fibra óptica com suporte local. Planos a partir de R$ 52,50/mês." />
+  <meta property="og:image" content="./hero-300.jpg" />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" type="image/png" href="./favicon.png?v=2" />
+  <link rel="icon" href="./favicon.ico?v=2" />
+  <link rel="apple-touch-icon" href="./favicon.png?v=2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+
+  <!-- Fundo e tela de carregamento inline: evita a tela branca enquanto o JS/CSS do Vite carrega -->
+  <style>
+    html,
+    body {
+      margin: 0;
+      background: #f8f8f8;
+    }
+
+    #boot {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      background: #011d3b;
+    }
+
+    #boot img {
+      height: 52px;
+      width: auto;
+    }
+
+    #boot i {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, .18);
+      border-top-color: #e82027;
+      animation: boot-spin .8s linear infinite;
+    }
+
+    @keyframes boot-spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root">
+    <div id="boot"><img src="./logo.png" alt="GSI" /><i></i></div>
+  </div>
+  <noscript>Ative o JavaScript para visualizar o site da GSI.</noscript>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
 </html>

@@ -13,6 +13,7 @@ dist-ssr
 *.local
 *.zip
 site-black-gsi/
+assets-originais/
 
 # Editor directories and files
 .vscode/*

@@ -1,9 +1,11 @@
 import { useState, useEffect, FormEvent } from 'react'
-import { CheckCircle2, ArrowRight, Activity, Wifi, ShieldCheck, Zap } from 'lucide-react'
+import { CheckCircle2, ArrowRight, ShieldCheck, PhoneCall, Clock } from 'lucide-react'
+import Reveal from './Reveal'
 
 const plans = ['100 Megas', '200 Megas', '300 Megas', '400 Megas', '500 Megas']
+// Fonte 16px no mobile evita o zoom automático do Safari no iPhone ao tocar no campo
 const input =
-  'w-full rounded-lg border border-zinc-700/80 bg-zinc-900/90 px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder:text-zinc-500 focus:border-gold focus:ring-1 focus:ring-gold focus:outline-none transition-all'
+  'w-full rounded-md border border-line bg-bg px-3.5 py-3 sm:py-2.5 text-base sm:text-sm text-navy placeholder:text-muted/70 focus:border-navy focus:bg-white focus:ring-1 focus:ring-navy focus:outline-none transition-colors'
 
 interface FormProps {
   selectedPlan?: string
@@ -34,7 +36,7 @@ export default function Form({ selectedPlan }: FormProps) {
     const data = Object.fromEntries(new FormData(e.currentTarget).entries())
 
     const message =
-      `*Novo Pedido de Orçamento - Black GSI*\n\n` +
+      `*Novo Pedido de Orçamento - GSI Provedor*\n\n` +
       `*Nome:* ${data.nome}\n` +
       `*Telefone:* ${data.telefone}\n` +
       `*E-mail:* ${data.email}\n` +
@@ -50,105 +52,89 @@ export default function Form({ selectedPlan }: FormProps) {
   }
 
   return (
-    <section id="orcamento" className="relative overflow-hidden bg-[#0c0d12] py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
-      <div className="mx-auto grid max-w-5xl items-center gap-10 lg:grid-cols-2">
-        {/* Mockup do celular */}
-        <div className="flex items-center justify-center">
-          <div className="relative flex h-[460px] w-[255px] flex-col items-center justify-between rounded-2xl border-4 border-zinc-700 bg-gradient-to-b from-[#14141c] to-[#0c0c10] p-5 shadow-[0_0_50px_rgba(255,212,0,0.12)]">
-            <div className="flex w-full items-center justify-between px-2 text-[10px] text-zinc-400">
-              <span>GSI Fibra 5G</span>
-              <div className="flex items-center gap-1.5">
-                <Wifi size={12} className="text-gold" />
-                <span className="h-2 w-4 rounded-sm border border-zinc-500 bg-emerald-500" />
-              </div>
-            </div>
-
-            <div className="my-auto flex flex-col items-center text-center">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
-                Teste de Conexão GSI
+    <section id="orcamento" className="border-t border-line bg-bg scroll-mt-20 py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto grid max-w-5xl items-center gap-6 sm:gap-8 lg:grid-cols-12">
+        {/* Foto real da equipe de atendimento */}
+        <Reveal direction="right" className="lg:col-span-5">
+          <div className="group relative overflow-hidden rounded-lg bg-navy shadow-xl shadow-navy/15">
+            <img
+              src="/img/atendimento.jpg"
+              alt="Equipe de atendimento da GSI pronta para tirar dúvidas"
+              loading="lazy"
+              className="h-[410px] sm:h-[460px] lg:h-[520px] w-full object-cover object-[50%_28%] lg:object-[50%_34%] transition-transform duration-700 group-hover:scale-[1.03]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/75 via-35% to-transparent" />
+            <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6 text-white">
+              <span className="inline-block rounded-md bg-brand px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider">
+                Atendimento local
               </span>
+              <h3 className="mt-2 text-lg sm:text-xl font-extrabold leading-tight">
+                Fale direto com nossa equipe em Araci
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-white/80">
+                Consultamos a viabilidade do seu endereço na hora e agendamos a instalação com técnicos próprios.
+              </p>
 
-              <div className="relative mt-4 flex h-32 w-32 items-center justify-center rounded-full border-4 border-zinc-800 border-t-gold border-r-gold shadow-[0_0_30px_rgba(255,212,0,0.2)]">
-                <div className="text-center">
-                  <span className="font-display text-3xl sm:text-4xl text-white tracking-tight">312</span>
-                  <span className="block text-[10px] font-bold text-gold uppercase tracking-widest">
-                    Mbps
-                  </span>
-                </div>
-              </div>
-
-              <div className="mt-5 grid grid-cols-2 gap-2.5 w-full">
-                <div className="rounded-lg border border-zinc-800 bg-zinc-900/60 p-2 text-center">
-                  <span className="block text-[10px] text-zinc-400 uppercase">Ping</span>
-                  <span className="text-xs font-bold text-emerald-400">2 ms</span>
-                </div>
-                <div className="rounded-lg border border-zinc-800 bg-zinc-900/60 p-2 text-center">
-                  <span className="block text-[10px] text-zinc-400 uppercase">Upload</span>
-                  <span className="text-xs font-bold text-white">158 Mbps</span>
-                </div>
-              </div>
-
-              <div className="mt-3.5 flex items-center gap-1.5 text-[11px] text-zinc-400">
-                <Activity size={13} className="text-emerald-400" />
-                <span>100% Fibra Estável</span>
-              </div>
-            </div>
-
-            <div className="w-full text-center">
-              <span className="inline-block rounded-md bg-gold/10 px-3 py-1 text-[10px] font-bold text-gold">
-                Rede Certificada GSI
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* Formulário */}
-        <div
-          id="formulario-dados"
-          className={`relative mx-auto w-full max-w-[490px] rounded-xl p-5 sm:p-7 transition-all duration-700 ${highlighted
-              ? 'bg-zinc-900/95 ring-2 ring-gold shadow-[0_0_60px_rgba(255,212,0,0.45)] scale-[1.01]'
-              : 'bg-zinc-900/40 border border-white/5'
-            }`}
-        >
-          <div className="flex flex-wrap items-center gap-2 mb-2.5">
-            <div className="inline-flex items-center gap-1.5 rounded-md border border-gold/30 bg-gold/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-gold">
-              <Zap size={13} className="text-gold" />
-              <span>Ativação Rápida</span>
-            </div>
-            {plano && (
-              <div className="inline-flex items-center gap-1.5 rounded-md border border-gold/40 bg-gold/10 px-3 py-1 text-[11px] text-gold">
-                <CheckCircle2 size={13} className="shrink-0" />
-                <span>
-                  Plano: <strong>{plano}</strong>
+              <div className="mt-3.5 flex flex-wrap gap-x-4 gap-y-1.5 border-t border-white/15 pt-3 text-xs text-white/90">
+                <span className="inline-flex items-center gap-1.5">
+                  <PhoneCall size={14} className="text-brand" />
+                  (75) 99855-5984
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Clock size={14} className="text-brand" />
+                  Seg a Sex, 08h às 18h
                 </span>
               </div>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* Formulário */}
+        <Reveal direction="left" delay={0.08} className="lg:col-span-7">
+          <div
+            id="formulario-dados"
+            className={`rounded-lg bg-white p-5 sm:p-8 transition-all duration-500 ${
+              highlighted
+                ? 'ring-2 ring-brand shadow-xl shadow-brand/15'
+                : 'border border-line shadow-sm hover:shadow-md hover:shadow-navy/5'
+            }`}
+          >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-brand">
+              Contrate agora
+            </span>
+            {plano && (
+              <span className="inline-flex items-center gap-1.5 rounded-md bg-navy/5 px-2.5 py-1 text-xs font-bold text-navy">
+                <CheckCircle2 size={13} className="text-brand shrink-0" />
+                Plano selecionado: {plano}
+              </span>
             )}
           </div>
 
-          <h2 className="font-display text-2xl sm:text-3xl text-white tracking-tight">
+          <h2 className="mt-2 text-2xl font-extrabold text-navy sm:text-3xl">
             Peça seu orçamento
           </h2>
-          <p className="mt-1 text-xs sm:text-sm text-zinc-400 leading-relaxed">
-            Preencha seus dados abaixo e fale imediatamente com nossa equipe pelo WhatsApp.
+          <p className="mt-1 text-xs sm:text-sm text-muted leading-relaxed">
+            Preencha seus dados e continue o atendimento direto no WhatsApp. Planos a partir de 300 Megas têm roteador ONT em comodato e instalação grátis.
           </p>
 
           {sent ? (
-            <div className="mt-5 rounded-xl border border-gold/40 bg-gold/10 p-5 text-center">
-              <CheckCircle2 size={32} className="mx-auto text-gold mb-2" />
-              <h4 className="font-bold text-base text-white">Pedido Enviado com Sucesso!</h4>
-              <p className="text-xs sm:text-sm text-zinc-300 mt-1">
-                Uma janela do WhatsApp foi aberta para você concluir o atendimento com nosso consultor.
+            <div className="mt-6 rounded-lg border border-navy/20 bg-bg p-6 text-center">
+              <CheckCircle2 size={36} className="mx-auto text-brand mb-2" />
+              <h4 className="font-extrabold text-base text-navy">Pedido enviado com sucesso</h4>
+              <p className="text-xs sm:text-sm text-muted mt-1">
+                Abrimos uma janela do WhatsApp para você concluir o atendimento com um consultor.
               </p>
               <button
                 type="button"
                 onClick={() => setSent(false)}
-                className="mt-4 rounded-lg bg-gold px-5 py-2 text-xs font-bold text-black uppercase tracking-wider hover:bg-yellow-400"
+                className="mt-4 rounded-md bg-navy px-5 py-2.5 text-xs font-bold text-white uppercase tracking-wider hover:bg-navy-soft"
               >
-                Enviar Novo Pedido
+                Enviar novo pedido
               </button>
             </div>
           ) : (
-            <form onSubmit={onSubmit} className="mt-4 space-y-3">
+            <form onSubmit={onSubmit} className="mt-5 space-y-3">
               <input name="nome" required className={input} placeholder="Seu nome completo" />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <input
@@ -166,7 +152,7 @@ export default function Form({ selectedPlan }: FormProps) {
                   name="cep"
                   required
                   className={input}
-                  placeholder="CEP (verificar viabilidade)"
+                  placeholder="CEP (para consultar viabilidade)"
                 />
                 <input
                   name="endereco"
@@ -200,19 +186,19 @@ export default function Form({ selectedPlan }: FormProps) {
                 </select>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-zinc-800 bg-zinc-950/60 px-3.5 py-2.5">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 rounded-md border border-line bg-bg px-3.5 py-3 sm:py-2.5">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-muted">
                   Melhor horário:
                 </span>
-                <div className="flex gap-4">
+                <div className="flex items-center justify-between sm:justify-end gap-4">
                   {['Manhã', 'Tarde', 'Noite'].map((h, i) => (
-                    <label key={h} className="flex cursor-pointer items-center gap-1.5 text-xs sm:text-sm text-zinc-300">
+                    <label key={h} className="flex cursor-pointer items-center gap-2 text-sm font-medium text-navy">
                       <input
                         type="radio"
                         name="horario"
                         value={h}
                         defaultChecked={i === 0}
-                        className="accent-yellow-400 h-3.5 w-3.5"
+                        className="accent-brand h-4 w-4 sm:h-3.5 sm:w-3.5"
                       />
                       {h}
                     </label>
@@ -222,19 +208,20 @@ export default function Form({ selectedPlan }: FormProps) {
 
               <button
                 type="submit"
-                className="flex w-full items-center justify-center gap-2 rounded-lg bg-gold py-3 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-black shadow-lg shadow-gold/20 transition-all hover:bg-yellow-400 hover:scale-[1.01]"
+                className="group flex w-full items-center justify-center gap-2 rounded-md bg-brand py-3.5 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-white shadow-md shadow-brand/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-lg hover:shadow-brand/30 active:translate-y-0 active:scale-[0.99]"
               >
-                <span>SOLICITAR ORÇAMENTO NO WHATSAPP</span>
-                <ArrowRight size={16} />
+                <span>Solicitar orçamento no WhatsApp</span>
+                <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-1" />
               </button>
 
-              <p className="flex items-center justify-center gap-1.5 text-center text-[11px] text-zinc-500">
-                <ShieldCheck size={13} className="text-gold" />
-                <span>Seus dados estão protegidos com total privacidade.</span>
+              <p className="flex items-center justify-center gap-1.5 text-center text-[11px] text-muted">
+                <ShieldCheck size={14} className="text-navy" />
+                <span>Seus dados são usados apenas para consultar a cobertura e entrar em contato.</span>
               </p>
             </form>
           )}
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   )
